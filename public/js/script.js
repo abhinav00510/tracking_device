@@ -132,6 +132,8 @@ if (navigator.geolocation) {
     myLat = latitude;
     myLng = longitude;
 
+    document.getElementById("loadingMessage").style.display = "none";
+
     socket.emit("send-location", {
       latitude,
       longitude,
@@ -244,7 +246,7 @@ function showMap() {
 
   sidebar.style.display = "block";
 
-  document.getElementById("topBar").style.display = "flex";
+  document.getElementById("loadingMessage").style.display = "flex";
 
   setTimeout(() => {
     map.invalidateSize();
